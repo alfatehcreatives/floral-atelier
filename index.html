@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Floral Atelier | Fresh Emotions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF9F6;
+            --botanical: #2D392B;
+            --blush: #E8D3D3;
+            --gold: #C5A059;
+            --whatsapp: #25D366;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--cream);
+            color: var(--botanical);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cream);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        #living-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            background: var(--blush);
+            opacity: 0.6;
+            filter: blur(1px);
+            pointer-events: none;
+        }
+
+        .premium-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(45, 57, 43, 0.08);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .premium-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-8px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            animation: fadeIn 1.2s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+
+        .light-ray {
+            position: fixed;
+            top: -50%;
+            left: -20%;
+            width: 150%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(-30deg);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+            animation: lightMove 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes lightMove {
+            from { transform: rotate(-30deg) translateX(-5%); }
+            to { transform: rotate(-25deg) translateX(5%); }
+        }
+
+        .btn-main-whatsapp {
+            background: var(--gold);
+            color: white;
+            padding: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.2);
+        }
+
+        .btn-enquiry {
+            margin-top: auto;
+            border-top: 1px solid rgba(45, 57, 43, 0.1);
+            padding: 12px 0;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-enquiry:hover {
+            background: var(--botanical);
+            color: white;
+        }
+
+        .img-square {
+            aspect-ratio: 1 / 1.3;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-square img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s ease;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border: 1px solid rgba(45, 57, 43, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-[#FAF9F6]">
+
+    <div id="living-bg"></div>
+    <div class="light-ray"></div>
+
+    <div id="intro-overlay">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-light italic mb-2 tracking-widest text-[#2D392B]">The Atelier</h1>
+            <p class="text-[0.6rem] uppercase tracking-[0.5em] text-[#C5A059]">Breathe in the beauty</p>
+        </div>
+    </div>
+
+    <main class="relative z-10 px-4 py-12 max-w-7xl mx-auto">
+        
+        <header class="text-center mb-20 mt-12 reveal">
+            <h2 class="text-6xl md:text-8xl font-light mb-6 tracking-tight">The Floral Atelier</h2>
+            <div class="h-[1px] w-16 bg-[#C5A059] mx-auto mb-8"></div>
+            <p class="serif text-xl md:text-3xl italic font-light opacity-80">“Fresh emotions, arranged daily.”</p>
+        </header>
+
+        <section class="mb-24 reveal delay-1">
+            <h3 class="text-[0.65rem] uppercase tracking-[0.4em] mb-12 text-[#C5A059] font-semibold text-center">Current Collection</h3>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-10">
+                <!-- Card 1 -->
+                <div class="premium-card">
+                    <div class="img-square">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=800&auto=format&fit=crop" alt="White Peonies">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <p class="text-[0.5rem] uppercase tracking-widest opacity-50 mb-1">Limited Edition</p>
+                        <h4 class="serif text-xl md:text-2xl leading-tight mb-1">Moonlit Peony</h4>
+                        <span class="serif text-lg opacity-80 mb-4">$85</span>
+                        <a href="https://wa.me/923285950885?text=Hi! I am interested in the 'Moonlit Peony' bouquet." class="btn-enquiry">Enquire Now</a>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="premium-card">
+                    <div class="img-square">
+                        <img src="https://images.unsplash.com/photo-1591886960571-74d43a903615?q=80&w=800&auto=format&fit=crop" alt="Vintage Roses">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <p class="text-[0.5rem] uppercase tracking-widest opacity-50 mb-1">Seasonal</p>
+                        <h4 class="serif text-xl md:text-2xl leading-tight mb-1">Antique Blush</h4>
+                        <span class="serif text-lg opacity-80 mb-4">$62</span>
+                        <a href="https://wa.me/923285950885?text=Hi! I am interested in the 'Antique Blush' bouquet." class="btn-enquiry">Enquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="premium-card">
+                    <div class="img-square">
+                        <img src="https://images.unsplash.com/photo-1550983058-baeb8a8f0370?q=80&w=800&auto=format&fit=crop" alt="Tulips">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <p class="text-[0.5rem] uppercase tracking-widest opacity-50 mb-1">Spring</p>
+                        <h4 class="serif text-xl md:text-2xl leading-tight mb-1">Wild Morning</h4>
+                        <span class="serif text-lg opacity-80 mb-4">$45</span>
+                        <a href="https://wa.me/923285950885?text=Hi! I am interested in the 'Wild Morning' bouquet." class="btn-enquiry">Enquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="premium-card">
+                    <div class="img-square">
+                        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=800&auto=format&fit=crop" alt="Sunflowers">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <p class="text-[0.5rem] uppercase tracking-widest opacity-50 mb-1">Vibrant</p>
+                        <h4 class="serif text-xl md:text-2xl leading-tight mb-1">Golden Hour</h4>
+                        <span class="serif text-lg opacity-80 mb-4">$55</span>
+                        <a href="https://wa.me/923285950885?text=Hi! I am interested in the 'Golden Hour' bouquet." class="btn-enquiry">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-16 reveal delay-2 max-w-4xl mx-auto">
+            <!-- Global WhatsApp Button -->
+            <a href="https://wa.me/923285950885" class="block w-full btn-main-whatsapp group">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="transition-transform group-hover:scale-110"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.675 1.437 5.662 1.439h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Contact our Floral Designer
+            </a>
+            
+            <!-- Map Section -->
+            <div class="premium-card border-t-4 border-[#C5A059] overflow-hidden">
+                <div class="p-10 text-center">
+                    <h4 class="serif text-4xl mb-3">Visit the Atelier</h4>
+                    <p class="text-[0.7rem] uppercase tracking-[0.3em] opacity-60 mb-0">Floral District — 1.2 miles away</p>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d355858.2413109384!2d-118.12697761383028!3d34.039631835861336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1satelier%20flower%20shop%20usa%20!5e0!3m2!1sen!2s!4v1770486148460!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-32 text-center pb-16 opacity-30">
+            <p class="text-[0.6rem] uppercase tracking-[0.5em]">The Floral Atelier • Curated Elegance</p>
+        </footer>
+
+    </main>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const intro = document.getElementById('intro-overlay');
+                intro.style.opacity = '0';
+                setTimeout(() => intro.style.display = 'none', 1500);
+            }, 2000);
+            createPetals();
+        });
+
+        function createPetals() {
+            const container = document.getElementById('living-bg');
+            const count = window.innerWidth > 768 ? 25 : 15;
+            for (let i = 0; i < count; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const size = Math.random() * 15 + 10;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 1.4}px`;
+                petal.style.clipPath = 'ellipse(50% 50% at 50% 50%)';
+                petal.style.borderRadius = '50% 0 50% 50%';
+                resetPetal(petal);
+                container.appendChild(petal);
+                animatePetal(petal);
+            }
+        }
+
+        function resetPetal(petal) {
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.top = '-10vh';
+            petal.style.opacity = Math.random() * 0.4 + 0.2;
+        }
+
+        function animatePetal(petal) {
+            let top = parseFloat(petal.style.top);
+            const speed = Math.random() * 0.25 + 0.1;
+            let rot = Math.random() * 360;
+            function step() {
+                top += speed;
+                rot += 0.3;
+                petal.style.top = top + 'vh';
+                petal.style.transform = `rotate(${rot}deg) skew(${Math.sin(top/20)*5}deg)`;
+                if (top > 110) { top = -10; petal.style.left = Math.random() * 100 + 'vw'; }
+                requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+    </script>
+</body>
+</html>
